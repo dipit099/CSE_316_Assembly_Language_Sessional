@@ -1,0 +1,57 @@
+.MODEL SMALL
+.STACK 100H
+
+.DATA
+MSG DB 'Hello, World!$'
+
+.CODE
+MAIN PROC
+    MOV AX, @DATA
+    MOV DS, AX   
+    
+    ;MOV AH, 1
+    ;INT 21H
+
+    MOV AH, 2
+    MOV DL, 'A'
+    INT 21H
+
+    LEA DX, MSG
+    MOV AH, 9
+    INT 21H
+
+    MOV AX, 1234    ;; DW RELATED DIVISION
+    CALL PRINT_NUM ;; CALLING A NEW PROCEDURE 
+
+    MOV AH, 4CH
+    INT 21H
+MAIN ENDP
+
+PRINT_NUM PROC
+    MOV BX, 10
+    MOV CX, 0
+
+    PUSH_DIGITS:     ;; LABELS NEEDED FOR LOOP
+    MOV DX, 0
+    DIV BX
+    PUSH DX  ;;JAKE PUSH KRBO TAKE DIYEI POP KRBO
+    INC CX
+    CMP AX, 0
+    JNE PUSH_DIGITS
+
+    POP_PRINT: 
+    
+    POP DX
+    
+    MOV AH, 2  
+    ADD DL, '0'
+    INT 21H
+    LOOP POP_PRINT
+
+    RET   ;; RETURN BACK TO MAIN
+    
+    
+    
+PRINT_NUM ENDP
+
+END MAIN
